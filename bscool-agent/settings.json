@@ -1,0 +1,23 @@
+{
+  "provider": "gemini",
+  "mock_mode": false,
+  "model": "gemini-2.5-flash",
+  "brand": {
+    "name": "BSCOOL",
+    "website": "https://bscool.xyz",
+    "about": "FILL IN: one or two sentences on what BSCOOL sells, copied from bscool.xyz",
+    "email_style": "FILL IN: tone and voice, e.g. friendly, short, warm, no jargon, 120 words max",
+    "sender_name": "FILL IN: your name",
+    "sender_role": "FILL IN: your role, e.g. Partnerships, 1000 Miles Limited"
+  },
+  "target": {
+    "country": "Australia",
+    "customer_type": "toy and book companies (retailers, distributors, online shops) that could sell the brand's products",
+    "count_min": 10,
+    "count_max": 15
+  },
+  "files": {
+    "drafts": "drafts.json",
+    "decisions": "decisions.json"
+  }
+}
