@@ -18,7 +18,8 @@ An AI agent that finds potential sellers for a brand, scores each from 1 to 10, 
 Backend:
 ```bash
 cd backend
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 cp .env.example .env        # add your free key from aistudio.google.com
 uvicorn main:app --reload

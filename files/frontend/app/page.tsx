@@ -46,9 +46,13 @@ function Card({ item, onSave }: { item: Item; onSave: (d: object) => Promise<voi
       <header className="flex items-start justify-between gap-4">
         <div>
           <h2 className="text-lg font-semibold text-zinc-900">{lead.company}</h2>
-          <a href={lead.website} target="_blank" rel="noreferrer" className="text-sm text-blue-600 hover:underline">
-            {lead.website}
-          </a>
+          {lead.website.startsWith("http") ? (
+            <a href={lead.website} target="_blank" rel="noreferrer" className="text-sm text-blue-600 hover:underline">
+              {lead.website}
+            </a>
+          ) : (
+            <span className="text-sm text-zinc-400">Website not found</span>
+          )}
           <p className="text-sm text-zinc-500">{lead.location}</p>
         </div>
         <div className="flex flex-col items-end gap-2">
@@ -152,7 +156,7 @@ export default function Home() {
           </p>
         )}
         {shown.map((i) => (
-          <Card key={`${i.lead.company}-${i.status}`} item={i} onSave={save} />
+          <Card key={`${i.lead.company}|${i.status}|${i.lead.email_subject}|${i.lead.email_body}`} item={i} onSave={save} />
         ))}
       </section>
     </main>

@@ -31,3 +31,14 @@ class DecisionIn(BaseModel):
 
 class Decision(DecisionIn):
     edited: bool = False
+
+
+class Candidate(BaseModel):
+    company: str
+    location: str
+    what_they_sell: str
+    why_fit: str
+
+
+class CandidateList(BaseModel):
+    candidates: list[Candidate]
