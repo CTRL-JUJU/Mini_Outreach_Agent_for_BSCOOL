@@ -1,0 +1,10 @@
+[
+  {
+    "company": "Example Toys Pty Ltd",
+    "status": "approved",
+    "email_subject": "Introducing BSCOOL to Example Toys",
+    "email_body": "Hi Example Toys team,\n\n(Sample email, lightly edited)\n\nBest,\nYour name",
+    "note": "Good fit, friendlier opening.",
+    "edited": true
+  }
+]
