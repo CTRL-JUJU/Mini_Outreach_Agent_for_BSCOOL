@@ -156,7 +156,7 @@ def run_agent(s: dict) -> list[Lead]:
         blocks, failures = [], 0
         for c in candidates:
             try:
-                res = tavily_search([f"{c.company} {t['country']}"], per_query=3)
+                res = tavily_search([f"{c.company} {t['country']}"], per_query=5)
             except Exception as e:
                 res, failures = "", failures + 1
                 print(f"Search failed for {c.company}: {e}")
@@ -198,7 +198,15 @@ def run_agent(s: dict) -> list[Lead]:
     leads = [l for l in leads if l.score > 3]
     for l in leads:
         if not s.get("mock_mode"):
-            l.website = pick_site(l.company, results_by_key.get(norm(l.company), evidence)) or "unknown"
+            pool = results_by_key.get(norm(l.company), "") + "\n" + evidence + "\n" + discovery
+            site = pick_site(l.company, pool)
+            if not site:  # second chance: search specifically for the official site
+                try:
+                    extra = tavily_search([f"{l.company} official website {t['country']}"], per_query=5)
+                    site = pick_site(l.company, extra)
+                except Exception as e:
+                    print(f"Second search failed for {l.company}: {e}")
+            l.website = site or "unknown"
         if not l.website.startswith("http"):
             l.website = "unknown"
             l.score = min(l.score, 5)
