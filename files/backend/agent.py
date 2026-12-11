@@ -110,6 +110,8 @@ def pick_site(company: str, results: str) -> str:
         if not netloc or any(b in netloc + "." for b in BLOCKED):
             continue
         label = re.sub(r"[^a-z0-9]", "", netloc.removeprefix("www.").split(".")[0])
+        if key and key[0] not in label:  # the first distinctive word of the name must be in the domain
+            continue
         score = sum(len(t) for t in key if t in label)
         if label and label in norm(company):
             score = max(score, len(label))
@@ -121,6 +123,7 @@ def pick_site(company: str, results: str) -> str:
 def run_agent(s: dict) -> list[Lead]:
     evidence = ""  # all search text seen, used to check that websites are real
     results_by_key = {}
+    decided = {norm(d.company) for d in load_decisions(s)}
     if s.get("mock_mode"):
         leads = mock_leads(s)
     else:
@@ -143,7 +146,7 @@ def run_agent(s: dict) -> list[Lead]:
         found = gen(client,
             model=s["model"],
             contents=(f"Web search results:\n{discovery}\n\n{brand_line}\n{hint}\n"
-                      f"List {t['count_max']} distinct real companies in {t['country']} that are "
+                      f"List {t['count_max'] + len(decided)} distinct real companies in {t['country']} that are "
                       f"{t['customer_type']}, and never fewer than {t['count_min']}. The results may be "
                       "articles or directories, so pull out every actual shop and company they mention, "
                       "including smaller local shops. Only include companies that appear in the results. "
@@ -151,6 +154,7 @@ def run_agent(s: dict) -> list[Lead]:
             config=json_cfg(CandidateList),
         )
         candidates = (found.parsed or CandidateList.model_validate_json(found.text)).candidates
+        candidates = [c for c in candidates if norm(c.company) not in decided]  # skip reviewed ones before searching
 
         # Step 2: look up each company by name plus country to find its own website
         blocks, failures = [], 0
@@ -193,10 +197,14 @@ def run_agent(s: dict) -> list[Lead]:
         )
         leads = (resp.parsed or LeadList.model_validate_json(resp.text)).leads
         print(f"candidates={len(candidates)} leads={len(leads)} lookup_failures={failures}")
+        
+    kept = [l for l in load_leads(s) if norm(l.company) in decided]  # reviewed leads stay on the dashboard
+    leads = [l for l in leads if norm(l.company) not in decided]     # never re-draft a reviewed company
 
     # Drop leads the model judged not to be a real fit, then pick websites in code, not from the model
     leads = [l for l in leads if l.score > 3]
     for l in leads:
+        l.email_body = re.sub(r"\b(BSCOOL) \1\b", r"\1", l.email_body)  # fixes 'BSCOOL BSCOOL Mini'
         if not s.get("mock_mode"):
             pool = results_by_key.get(norm(l.company), "") + "\n" + evidence + "\n" + discovery
             site = pick_site(l.company, pool)
@@ -213,5 +221,6 @@ def run_agent(s: dict) -> list[Lead]:
             l.score_reason += " Website not confirmed, verify before outreach."
 
     leads.sort(key=lambda l: l.score, reverse=True)
+    leads += kept
     path(s, "leads").write_text(json.dumps([l.model_dump() for l in leads], indent=2, ensure_ascii=False), "utf-8")
     return leads

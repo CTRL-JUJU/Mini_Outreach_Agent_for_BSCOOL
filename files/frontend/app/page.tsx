@@ -33,7 +33,8 @@ function Card({ item, onSave }: { item: Item; onSave: (d: object) => Promise<voi
   const [body, setBody] = useState(decision?.email_body ?? lead.email_body);
   const [note, setNote] = useState(decision?.note ?? "");
   const [busy, setBusy] = useState(false);
-  const changed = subject !== lead.email_subject || body !== lead.email_body;
+  const changed = subject !== (decision?.email_subject ?? lead.email_subject) ||
+  body !== (decision?.email_body ?? lead.email_body);
 
   const save = async (status: "approved" | "rejected") => {
     setBusy(true);
