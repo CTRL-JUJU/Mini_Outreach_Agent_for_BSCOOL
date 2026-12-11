@@ -1,0 +1,11 @@
+[
+  {
+    "company": "Example Toys Pty Ltd",
+    "website": "https://example.com.au",
+    "location": "Australia",
+    "score": 8,
+    "score_reason": "Sample data showing the output format.",
+    "email_subject": "Introducing BSCOOL to Example Toys",
+    "email_body": "Hi Example Toys team,\n\n(Sample email)\n\nBest,\nYour name"
+  }
+]
