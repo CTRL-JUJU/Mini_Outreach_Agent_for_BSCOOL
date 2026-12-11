@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+/* BSCOOL palette. Edit these values to retheme the whole dashboard. */
+@theme {
+  --color-bs-ink: #2d2654;
+  --color-bs-plum: #54468a;
+  --color-bs-plum-deep: #433b75;
+  --color-bs-plum-soft: #6f5eb0;
+  --color-bs-lilac: #f5f1fc;
+  --color-bs-lilac-deep: #e8e1f6;
+  --color-bs-line: #d9cfee;
+  --color-bs-pink: #f25aa6;
+  --color-bs-pink-dark: #c92f78;
+  --color-bs-pink-tint: #ffe3f0;
+  --color-bs-sky: #6dcbf4;
+  --color-bs-sky-tint: #e1f4fd;
+  --color-bs-sun: #fbbc3b;
+  --color-bs-sun-tint: #fff0cc;
+  --color-bs-sun-text: #7a4f00;
+  --color-bs-teal: #2e9ca6;
+  --color-bs-teal-dark: #217a83;
+  --color-bs-teal-tint: #d9f1f3;
+
+  --font-display: "Caveat Brush", "Comic Sans MS", cursive;
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background: var(--color-bs-lilac);
+  color: var(--color-bs-ink);
+  font-family: var(--font-sans);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

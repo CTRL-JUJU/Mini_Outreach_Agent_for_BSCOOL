@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# BSCOOL brand assets (trademarked, not for redistribution)
+frontend/app/icon.png
+frontend/public/bscool-logo.*

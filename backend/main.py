@@ -21,7 +21,7 @@ def view(s):
 @app.get("/api/settings")
 def get_settings():
     s = agent.load_settings()  # only non-secret display fields
-    return {"brand": s["brand"]["name"], "country": s["target"]["country"],
+    return {"brand": s["brand"]["name"], "tagline": s["brand"].get("tagline", ""), "country": s["target"]["country"],
             "customer_type": s["target"]["customer_type"], "mock_mode": s.get("mock_mode", False)}
 
 
@@ -51,4 +51,14 @@ def save_decision(d: DecisionIn):
     decisions[d.company] = Decision(**d.model_dump(), edited=edited)
     agent.path(s, "decisions").write_text(
         json.dumps([x.model_dump() for x in decisions.values()], indent=2, ensure_ascii=False), "utf-8")
+    return view(s)
+
+
+@app.delete("/api/decisions")
+def reset_decisions():
+    """Clear every approval, rejection, edit and note. The leads stay."""
+    s = agent.load_settings()
+    p = agent.path(s, "decisions")
+    if p.exists():
+        p.unlink()
     return view(s)
